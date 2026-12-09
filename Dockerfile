@@ -9,8 +9,10 @@ COPY src ./src
 COPY frontend ./frontend
 COPY data ./data
 
-RUN mkdir -p /data && uv sync --frozen --no-dev
+ENV PYTHONPATH=/app/src
+
+RUN mkdir -p /data && uv sync --frozen --no-dev --no-editable
 
 EXPOSE 8000
 
-CMD ["uv", "run", "uvicorn", "recon.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "--no-sync", "uvicorn", "recon.api:app", "--host", "0.0.0.0", "--port", "8000"]
