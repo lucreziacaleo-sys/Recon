@@ -17,4 +17,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: acrreconlucrezia.azurecr.io/recon-app:latest
+          tags: acrreconlucrezia.azurecr.io/recon-app:v3
